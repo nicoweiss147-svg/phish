@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#10182d">
+    <title>VociMaster</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- URSPRÜNGLICHER SANDUHR-SPERRBILDSCHIRM -->
+<section id="lockScreen" class="lock-screen">
+    <main class="lock-container">
+        <section class="lock-main">
+            <div class="hourglass-icon" aria-hidden="true">
+                <svg width="44" height="58" viewBox="0 0 46 68" fill="none">
+                    <path
+                            d="M10.2 3H35.8C39.1 3 41.3 5.7 40.8 9.0C39.6 16.6 35.9 24.5 28.8 31.0C26.9 32.7 26.9 35.3 28.8 37.0C35.9 43.5 39.6 51.4 40.8 59.0C41.3 62.3 39.1 65 35.8 65H10.2C6.9 65 4.7 62.3 5.2 59.0C6.4 51.4 10.1 43.5 17.2 37.0C19.1 35.3 19.1 32.7 17.2 31.0C10.1 24.5 6.4 16.6 5.2 9.0C4.7 5.7 6.9 3 10.2 3Z"
+                            fill="#4C4C4E"/>
+                    <path
+                            d="M21.4 47.6C22.3 46.8 23.7 46.8 24.6 47.6L34.6 56.6C35.7 57.6 35.0 59.4 33.5 59.4H12.5C11.0 59.4 10.3 57.6 11.4 56.6L21.4 47.6Z"
+                            fill="#FFFFFF"/>
+                </svg>
+            </div>
+
+            <h1>Zeitlimit</h1>
+            <p class="lock-description">
+                Du hast dein Limit für<br>
+                „VociMaster“ erreicht.
+            </p>
+        </section>
+
+        <footer class="lock-footer">
+            <button type="button" id="okButton" class="ios-btn-ok">OK</button>
+            <button type="button" id="moreTimeButton" class="ios-link-ignore">
+                Mehr Zeit anfordern
+            </button>
+        </footer>
+    </main>
+</section>
+
+<!-- AUSWAHLMENÜ -->
+<div id="timeOptionsOverlay" class="overlay hidden">
+    <div class="overlay-content">
+        <div class="option-card">
+            <button id="requestButton" class="option-row" type="button">
+                Anfrage senden
+            </button>
+            <button id="codeOption" class="option-row" type="button">
+                Bildschirmzeitcode eingeben
+            </button>
+        </div>
+        <button id="cancelOverlay" class="cancel-btn" type="button">
+            Abbrechen
+        </button>
+    </div>
+</div>
+
+<!-- VOCIMASTER-DEMO: KEIN ECHTER IPHONE-CODE -->
+<section id="codeScreen" class="code-screen hidden">
+    <header class="code-header">
+        <span class="code-header-title">Code eingeben</span>
+        <button id="cancelCode" class="code-cancel" type="button">Abbrechen</button>
+    </header>
+
+    <main class="code-main">
+        <h2>Bildschirmzeit-Code eingeben</h2>
+
+        <div id="codeDots" class="code-dots" aria-label="Vierstellige Codeeingabe">
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+            <span class="code-dot"></span>
+        </div>
+
+        <p id="codeMessage" class="code-message" aria-live="polite"></p>
+    </main>
+
+    <div class="keypad-background">
+        <div class="number-pad">
+            <button class="number-key" type="button" data-number="1"><span class="number">1</span></button>
+            <button class="number-key" type="button" data-number="2"><span class="number">2</span><span class="letters">ABC</span></button>
+            <button class="number-key" type="button" data-number="3"><span class="number">3</span><span class="letters">DEF</span></button>
+            <button class="number-key" type="button" data-number="4"><span class="number">4</span><span class="letters">GHI</span></button>
+            <button class="number-key" type="button" data-number="5"><span class="number">5</span><span class="letters">JKL</span></button>
+            <button class="number-key" type="button" data-number="6"><span class="number">6</span><span class="letters">MNO</span></button>
+            <button class="number-key" type="button" data-number="7"><span class="number">7</span><span class="letters">PQRS</span></button>
+            <button class="number-key" type="button" data-number="8"><span class="number">8</span><span class="letters">TUV</span></button>
+            <button class="number-key" type="button" data-number="9"><span class="number">9</span><span class="letters">WXYZ</span></button>
+            <span class="empty-key" aria-hidden="true"></span>
+            <button class="number-key" type="button" data-number="0"><span class="number">0</span></button>
+            <button id="deleteNumber" class="number-key delete-key" type="button" aria-label="Letzte Ziffer löschen">
+                <span class="delete-symbol">⌫</span>
+            </button>
+        </div>
+    </div>
+</section>
+
+<!-- VOCIMASTER APP -->
+<div id="app" class="app hidden">
+    <header class="app-header">
+        <div>
+            <div class="brand-small">FRANZÖSISCH LERNEN</div>
+            <h1>Voci<span>Master</span></h1>
+        </div>
+        <div class="header-icon" aria-hidden="true">🇫🇷</div>
+    </header>
+
+    <!-- STARTSEITE -->
+    <main id="homeScreen" class="screen">
+        <div class="welcome-card">
+            <div class="welcome-label">BONJOUR!</div>
+            <h2>Bereit zum Lernen?</h2>
+            <p>Trainiere deine französischen Vokabeln und verbessere dich mit jeder Runde.</p>
+            <div class="welcome-decoration" aria-hidden="true">📚</div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <span class="stat-icon">⏱️</span>
+                <span class="stat-label">Bisher gelernt</span>
+                <strong id="usageDisplay">0 Sekunden</strong>
+            </div>
+            <div class="stat-card">
+                <span class="stat-icon">🎯</span>
+                <span class="stat-label">Tageslimit</span>
+                <strong id="limitDisplay">10 Minuten</strong>
+            </div>
+        </div>
+
+        <div class="section-heading">Dein Training</div>
+        <div class="training-card">
+            <div class="training-icon">🧠</div>
+            <div class="training-text">
+                <strong>Vokabel-Quiz</strong>
+                <span>10 zufällige Fragen</span>
+            </div>
+            <span class="training-arrow">›</span>
+        </div>
+
+        <button id="startButton" class="primary-button" type="button">
+            Quiz starten <span>→</span>
+        </button>
+    </main>
+
+    <!-- QUIZ -->
+    <main id="quizScreen" class="screen hidden">
+        <div class="quiz-top">
+            <span id="questionCounter">Frage 1 von 10</span>
+            <span id="scoreDisplay">Punkte: 0</span>
+        </div>
+        <div class="progress-track">
+            <div id="progressBar" class="progress-bar"></div>
+        </div>
+        <div class="question-card">
+            <div class="question-label">ÜBERSETZE DAS WORT</div>
+            <h2 id="question">Bonjour</h2>
+            <p>Was bedeutet dieses Wort auf Deutsch?</p>
+        </div>
+        <div id="answerButtons" class="answer-buttons"></div>
+        <p id="feedback" class="feedback" aria-live="polite"></p>
+        <button id="backHomeButton" class="secondary-button" type="button">Zur Startseite</button>
+    </main>
+
+    <!-- ERGEBNISSE -->
+    <main id="resultScreen" class="screen hidden">
+        <div class="result-card">
+            <div class="result-icon">🏆</div>
+            <div class="welcome-label">FANTASTIQUE!</div>
+            <h2>Geschafft!</h2>
+            <p id="finalScore">Du hast 0 von 10 Punkten erreicht!</p>
+
+            <div id="BildschirmzeitCode" class="hidden" aria-live="polite">
+                Demo-Code: <strong id="codeValue">1344</strong>
+            </div>
+        </div>
+        <button id="restartButton" class="primary-button" type="button">Noch einmal spielen →</button>
+        <button id="homeButton" class="secondary-button" type="button">Zur Startseite</button>
+    </main>
+
+    <footer class="app-footer">VOCIMASTER · APPRENDRE CHAQUE JOUR</footer>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>
