@@ -2,11 +2,48 @@
 <html lang="de">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <!-- 1 & 2: iPhone-Viewport ohne Doppelklick-Zoom / automatisches Reinzoomen -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="theme-color" content="#10182d">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <title>VociMaster</title>
     <link rel="stylesheet" href="style.css">
     <style>
+        /* Grundlegende iPhone-Optimierungen */
+        html,
+        body {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            min-height: 100dvh;
+            -webkit-text-size-adjust: 100%;
+            -webkit-tap-highlight-color: transparent;
+            touch-action: manipulation; /* Verhindert Doppelklick-Zoom auf iOS */
+            overscroll-behavior: none;
+        }
+
+        /* Kein versehentliches Markieren oder Zoomen beim schnellen Tippen auf Buttons */
+        button,
+        .number-key {
+            touch-action: manipulation;
+            -webkit-user-select: none;
+            user-select: none;
+        }
+
+        /* Abstände für iPhone Notch & Home-Indicator */
+        .lock-screen,
+        .code-screen,
+        .app {
+            min-height: 100dvh;
+            padding-top: env(safe-area-inset-top);
+            padding-bottom: env(safe-area-inset-bottom);
+            padding-left: env(safe-area-inset-left);
+            padding-right: env(safe-area-inset-right);
+            box-sizing: border-box;
+        }
+
         .lock-description {
             color: #6E6E73;
         }
