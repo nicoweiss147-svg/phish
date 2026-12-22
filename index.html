@@ -6,6 +6,49 @@
     <meta name="theme-color" content="#10182d">
     <title>VociMaster</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .lock-description {
+            color: #6E6E73;
+        }
+
+        #moreTimeButton {
+            border: 1px solid #d4d4d8;
+            border-radius: 999px;
+            padding: 12px 24px;
+        }
+
+        /* Tasten unten dezent schattiert */
+        .number-key {
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+        }
+
+        /* 1 & 2: Löschen-Taste ohne weißen Hintergrund und ohne Schatten, Symbol sauber zentriert */
+        #deleteNumber,
+        .delete-key {
+            background: transparent !important;
+            box-shadow: none !important;
+            border: none !important;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+        }
+
+        #deleteNumber .delete-symbol {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 20px;
+            color: #111111;
+        }
+
+        /* 3: Buchstaben unter den Zahlen exakt gleiche Farbe & etwas dicker */
+        .number-key .letters {
+            color: inherit;
+            font-weight: 700;
+        }
+    </style>
 </head>
 <body>
 
@@ -17,10 +60,10 @@
                 <svg width="44" height="58" viewBox="0 0 46 68" fill="none">
                     <path
                             d="M10.2 3H35.8C39.1 3 41.3 5.7 40.8 9.0C39.6 16.6 35.9 24.5 28.8 31.0C26.9 32.7 26.9 35.3 28.8 37.0C35.9 43.5 39.6 51.4 40.8 59.0C41.3 62.3 39.1 65 35.8 65H10.2C6.9 65 4.7 62.3 5.2 59.0C6.4 51.4 10.1 43.5 17.2 37.0C19.1 35.3 19.1 32.7 17.2 31.0C10.1 24.5 6.4 16.6 5.2 9.0C4.7 5.7 6.9 3 10.2 3Z"
-                            fill="#4C4C4E"/>
+                            fill="#007AFF"/>
                     <path
                             d="M21.4 47.6C22.3 46.8 23.7 46.8 24.6 47.6L34.6 56.6C35.7 57.6 35.0 59.4 33.5 59.4H12.5C11.0 59.4 10.3 57.6 11.4 56.6L21.4 47.6Z"
-                            fill="#FFFFFF"/>
+                            fill="#D9EEFF"/>
                 </svg>
             </div>
 
@@ -91,7 +134,12 @@
             <span class="empty-key" aria-hidden="true"></span>
             <button class="number-key" type="button" data-number="0"><span class="number">0</span></button>
             <button id="deleteNumber" class="number-key delete-key" type="button" aria-label="Letzte Ziffer löschen">
-                <span class="delete-symbol">⌫</span>
+                    <span class="delete-symbol" aria-hidden="true">
+                        <svg width="26" height="18" viewBox="0 0 26 18" fill="none">
+                            <path d="M8.5 1.5H23C24.1 1.5 25 2.4 25 3.5V14.5C25 15.6 24.1 16.5 23 16.5H8.5L2 9L8.5 1.5Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                            <path d="M12.5 6L18.5 12M18.5 6L12.5 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                        </svg>
+                    </span>
             </button>
         </div>
     </div>
